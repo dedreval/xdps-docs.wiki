@@ -1,11 +1,15 @@
 System Requirements Specifications
 
 * Actors
-  * Timer
+  * Automatic Trigger
   * Event Processor
   * UI User
   * Administrator
 * Use Cases
-  * Process uploaded package (types of packages)
-  * Process received event (types of events)  
+  * Automatic Trigger
+    * CCA package processing
+      * Get package from FTP folder
+      * Process package
+      * Send notification
+  * Event Processor
 * Glossary
