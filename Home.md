@@ -14,11 +14,12 @@ System Requirements Specifications
       * Send notification
     * CDSR content Publishing
       * Get package from XFER SFTP folder
-      * Process package (unpack validate convert store)
+      * Process package (unpack validate convert including rendering store)
         * Validation includes naming check image links consistency xml validation and dates in case of update    
-      * ASAP send packages to subscribers (HW, WOL) according to package descriptions
+      * ASAP send packages to subscribers WOL and HW according to package descriptions
       * Cleanup source XFER SFTP folder but not the local data
     * CDSR content update and adding\removing translation
+      * reject if content is in waiting state
       * same as publishing (except updates - they do not sent to WOL)
     * CDSR content Scheduled publication
       * same as above but at date specified in metadata 
@@ -46,10 +47,16 @@ System Requirements Specifications
       * convert to wiley ml and send package to DS
     * HW cancel event processing
       * delete content which is waiting scheduled delivery
-    * WOL publish event processing
+    * WOL acknowledge event
+      * publish content to DS
   * UI User
+    * Publish content
+    * Visual content QA including rendering article check
+    * Track event history
+    * Track user activity
   * Administrator
     * MeSH yearly updates processing
+    * Syncronize SIT with Prod database plus local files
 * Data Formats
     * Input packages
     * Input events
