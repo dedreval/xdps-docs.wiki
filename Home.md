@@ -14,7 +14,8 @@ System Requirements Specifications
       * Send notification
     * CDSR content Publishing
       * Get package from XFER SFTP folder
-      * Process package (unpack convert store)
+      * Process package (unpack validate convert store)
+        * Validation includes naming check image links consistency xml validation and dates in case of update    
       * ASAP send packages to subscribers (HW, WOL) according to package descriptions
       * Cleanup source XFER SFTP folder but not the local data
     * CDSR content update and adding\removing translation
@@ -28,18 +29,23 @@ System Requirements Specifications
       * Cleanup source XFER SFTP folder but not the local data
     * CDSR content Mesh update for Medhand
     * Editorial content Content Publishing
+      * same as CCA CDSR publishing process
     * CENTRAL monthly (last month day) content processing
       * same as publishing
     * MeSH monthly updates processing
+      * Accesses PubMed FTP to check mesh updates
+      * If updates local images are re-rendered
     * MeSH yearly updates processing
+      * Same as monthly but plus possible thesaurus updates
     * Local send packages yearly cleanup
     * Local packages 3-yearly archival
   * Event Processor
     * HW publish event processing
-      * get publish date
+      * get publish date from event
+      * update content with received dates
       * convert to wiley ml and send package to DS
     * HW cancel event processing
-      * get publish date
+      * delete content which is waiting scheduled delivery
     * WOL publish event processing
   * UI User
   * Administrator
