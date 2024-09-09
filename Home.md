@@ -18,6 +18,8 @@ System Requirements Specifications
     * CDSR content Scheduled publication cancellation
     * CDSR content Mesh update for Medhand
     * Editorial content Content Publishing
+    * CENTRAL content processing
+    * MeSH updates processing
   * Event Processor
     * HW publish event processing
     * WOL publish event processing
