@@ -1,12 +1,12 @@
-System Requirements Specifications
+# System Requirements Specifications
 
-* Actors
-  * Automatic Trigger
-  * Event Processor
-  * UI User
-  * DMZ User
-  * Administrator
-* Use Cases
+## Actors
+* Automatic Trigger
+* Event Processor
+* UI User
+* DMZ User
+* Administrator
+## Use Cases
   * Automatic Trigger
     * CCA content publishing
       * Get package from FTP folder
@@ -57,8 +57,8 @@ System Requirements Specifications
   * Administrator
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
-* Data Formats
+## Data Formats
     * Input packages
     * Input events
     * Notifications
-* Glossary
+## Glossary
