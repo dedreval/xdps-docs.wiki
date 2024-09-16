@@ -58,7 +58,7 @@
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
 ## Data Formats
-    * Input packages
-    * Input events
-    * Notifications
+* Input packages
+* Input events
+* Notifications
 ## Glossary
