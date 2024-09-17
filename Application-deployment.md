@@ -1,8 +1,7 @@
 ## Update from version control
 * Connect via ssh to cochranedev.wiley.com as ctuser
-* Go to ~/CT/build
+* Go to /CT/build
 * Checkout required version
-* Build application for required environment
 ## Pre-deployment steps
 * Connect to required environment
 * Go to JBOSS_INSTALLATION_DIR/standalone/configuration/cochrane-props/cms/cms-cochrane.properties
@@ -11,3 +10,11 @@
   * cms.cochrane.aries.download.sftp=true - change to false
   * cms.cochrane.cca.download.enabled=true - change to false
 * Navigate to XML Database Publishing System > Admin and use Reload Configuration link to apply properties change
+## Build and deploy
+* Connect via ssh to cochranedev.wiley.com as ctuser
+* Go to /CT/build
+* Run one of configurations for required enviroment like remote_qa_SIT.sh to deploy qa component on SIT for example
+## Post-deployment steps
+* Connect via ssh to required host, like cochrane-cms.wiley.com for prod
+* Go to /CT/jboss_deploy
+* Run restart.sh to restart application server
