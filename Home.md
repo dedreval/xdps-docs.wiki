@@ -57,7 +57,7 @@
   * Administrator
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
-    * Application deployment
+    * [Application deployment](https://github.com/dedreval/xdps-docs/wiki/Application-deployment)
 ## Data Formats
 * Input packages
 * Input events
