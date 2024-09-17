@@ -5,9 +5,9 @@
 * Commit and push changes
 ## Update from version control
 * Connect via ssh to cochranedev.wiley.com as ctuser
-* Go to /CT/build
+* Go to /CT/build/xdps
 * Checkout required version
-## Pre-deployment steps
+## Pre-deployment steps for SIT and PROD
 * Connect to required environment
 * Go to JBOSS_INSTALLATION_DIR/standalone/configuration/cochrane-props/cms/cms-cochrane.properties
 * Turn off properties for content pulling from SFTP for CCA and CDSR including:
@@ -18,6 +18,7 @@
 ## Build and deploy
 * Connect via ssh to cochranedev.wiley.com as ctuser
 * Go to /CT/build
+* Run build.sh to compile project archives
 * Run one of configurations for required environment like remote_qa_SIT.sh to deploy qa component on SIT for example
 ## Post-deployment steps
 * Connect via ssh to required host, like cochrane-cms.wiley.com for prod
