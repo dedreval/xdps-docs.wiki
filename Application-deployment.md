@@ -2,6 +2,11 @@
 * Connect via ssh to cochranedev.wiley.com as ctuser
 * Go to /CT/build
 * Checkout required version
+## Pre-deployment steps for converter update
+* Pull required converter version from artifactory
+* Copy updated converter to project to directory CmsQaService\lib\converter
+* Copy updated converter to project to directory CochraneCMS\lib\converter
+* Commit and push changes
 ## Pre-deployment steps
 * Connect to required environment
 * Go to JBOSS_INSTALLATION_DIR/standalone/configuration/cochrane-props/cms/cms-cochrane.properties
