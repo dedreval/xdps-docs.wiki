@@ -1,12 +1,12 @@
-## Update from version control
-* Connect via ssh to cochranedev.wiley.com as ctuser
-* Go to /CT/build
-* Checkout required version
 ## Pre-deployment steps for converter update
 * Pull required converter version from artifactory
 * Copy updated converter to project to directory CmsQaService\lib\converter
 * Copy updated converter to project to directory CochraneCMS\lib\converter
 * Commit and push changes
+## Update from version control
+* Connect via ssh to cochranedev.wiley.com as ctuser
+* Go to /CT/build
+* Checkout required version
 ## Pre-deployment steps
 * Connect to required environment
 * Go to JBOSS_INSTALLATION_DIR/standalone/configuration/cochrane-props/cms/cms-cochrane.properties
@@ -18,7 +18,7 @@
 ## Build and deploy
 * Connect via ssh to cochranedev.wiley.com as ctuser
 * Go to /CT/build
-* Run one of configurations for required enviroment like remote_qa_SIT.sh to deploy qa component on SIT for example
+* Run one of configurations for required environment like remote_qa_SIT.sh to deploy qa component on SIT for example
 ## Post-deployment steps
 * Connect via ssh to required host, like cochrane-cms.wiley.com for prod
 * Go to /CT/jboss_deploy
