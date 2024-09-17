@@ -10,4 +10,4 @@
   * cms.cochrane.archie.download=true - change to false
   * cms.cochrane.aries.download.sftp=true - change to false
   * cms.cochrane.cca.download.enabled=true - change to false
- 
+* Navigate to XML Database Publishing System > Admin and use Reload Configuration link to apply properties change
