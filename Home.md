@@ -57,6 +57,7 @@
   * Administrator
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
+    * Application deployment
 ## Data Formats
 * Input packages
 * Input events
