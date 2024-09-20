@@ -54,6 +54,8 @@
     * Visual content QA including rendering article check
     * Track event history
     * Track user activity
+  * External User (from Cochrane for example)
+    * Test editorial in stage
   * Administrator
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
