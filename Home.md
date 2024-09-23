@@ -63,6 +63,7 @@
     * [Application deployment](https://github.com/dedreval/xdps-docs/wiki/Application-deployment)
     * Add someone to prod/qa email notifications
     * Cleanup invalid or failed packages
+    * Publish Editorial to HW Stage manually
 ## Data Formats
 * Input packages
 * Input events
