@@ -60,6 +60,7 @@
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
     * [Application deployment](https://github.com/dedreval/xdps-docs/wiki/Application-deployment)
+    * Add someone to prod/qa email notifications
 ## Data Formats
 * Input packages
 * Input events
