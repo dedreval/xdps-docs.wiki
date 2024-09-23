@@ -54,6 +54,7 @@
     * Visual content QA including rendering article check
     * Track event history
     * Track user activity
+    * [Manual triggering of a Publication notification from XDPS to Cochrane.](https://jira.wiley.com/browse/XDPS-2490)
   * External User (from Cochrane for example)
     * Test editorial in stage
   * Administrator
