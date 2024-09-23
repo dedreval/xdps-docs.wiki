@@ -61,6 +61,7 @@
     * Syncronize SIT with Prod database plus local files
     * [Application deployment](https://github.com/dedreval/xdps-docs/wiki/Application-deployment)
     * Add someone to prod/qa email notifications
+    * Cleanup invalid or failed packages
 ## Data Formats
 * Input packages
 * Input events
