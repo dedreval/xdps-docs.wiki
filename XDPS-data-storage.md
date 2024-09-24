@@ -41,7 +41,7 @@
         * wol
   * clcentral
   * cleditorial
-  * clsysre
+  * clsysrev
     * entire		<- тут собраны все CDSR(?) текущего issue
       * abstracts-tmp
       * jats	<- статьи в формате JATS
