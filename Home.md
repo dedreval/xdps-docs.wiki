@@ -65,6 +65,7 @@
     * Cleanup invalid or failed packages
     * Publish Editorial to HW Stage manually
 ## Data Formats
+* [XDPS data storage](https://github.com/dedreval/xdps-docs/wiki/XDPS-data-storage)
 * Input packages
 * Input events
 * Notifications
