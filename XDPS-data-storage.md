@@ -43,25 +43,23 @@
   * cleditorial
   * clsysre
     * entire		<- тут собраны все CDSR(?) текущего issue
-      *abstracts-tmp
-2024-09-20 /CT/content/cochrane/clsysrev/entire/jats	<- статьи в формате JATS
-2017-05-30 /CT/content/cochrane/clsysrev/entire/missed	<- куча каких то XML - почему missed непонятно
-2017-05-30 /CT/content/cochrane/clsysrev/entire/missed_wml21
-2024-09-19 /CT/content/cochrane/clsysrev/entire/ml3g	<- статьи в формате Wiley ML 3G
-2024-05-31 /CT/content/cochrane/clsysrev/entire/ml3g-tmp
-2019-08-22 /CT/content/cochrane/clsysrev/entire/ml3g-wol
-2017-09-19 /CT/content/cochrane/clsysrev/entire/norevman_wml21
-2020-07-06 /CT/content/cochrane/clsysrev/entire/revman
-2024-09-17 /CT/content/cochrane/clsysrev/entire/rnd_html
-2024-09-17 /CT/content/cochrane/clsysrev/entire/rnd_pdf
-2024-09-20 /CT/content/cochrane/clsysrev/entire/rnd_pdf_fop
-2024-05-27 /CT/content/cochrane/clsysrev/entire/src
-
-2021-11-15 /CT/content/cochrane/downloaded 		<-- all content downloaded from aries xfer sftp server
-2015-11-17 /CT/content/cochrane/manuallyAmendedPDFs	<-- old junk
-2024-09-03 /CT/content/cochrane/temp
-2009-01-08 /CT/content/cochrane/withdrawn_CDSR
-
-2017-08-04 /CT/content/cms
-2024-09-20 /CT/content/repository_rendering
-2017-08-01 /CT/content/content-data
+      * abstracts-tmp
+      * jats	<- статьи в формате JATS
+      * missed	<- куча каких то XML - почему missed непонятно
+      * missed_wml21
+      * ml3g	<- статьи в формате Wiley ML 3G
+      * ml3g-tmp
+      * ml3g-wol
+      * norevman_wml21
+      * revman
+      * rnd_html
+      * rnd_pdf
+      * rnd_pdf_fop
+      * src
+    * downloaded 		<-- all content downloaded from aries xfer sftp server
+    * manuallyAmendedPDFs	<-- old junk
+    * temp
+    * withdrawn_CDSR
+  * cms
+  * repository_rendering
+  * content-data
