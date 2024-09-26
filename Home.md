@@ -57,6 +57,7 @@
     * [Manual triggering of a Publication notification from XDPS to Cochrane.](https://jira.wiley.com/browse/XDPS-2490)
   * External User (from Cochrane for example)
     * Test editorial in stage
+      * Put editorial package into wiley-verification folder (on qa/or/sit/prod?) - as a result it is published into HW (Semantico) stage
   * Administrator
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
