@@ -56,7 +56,8 @@
       * rnd_pdf
       * rnd_pdf_fop
       * src
-    * downloaded 		<-- all content downloaded from aries xfer sftp server
+    * downloaded 		<-- original packages as they found on server
+      * aries                   <-- original packages as is from aries server
     * manuallyAmendedPDFs	<-- old junk
     * temp
     * withdrawn_CDSR
