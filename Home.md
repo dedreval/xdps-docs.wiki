@@ -57,14 +57,15 @@
     * [Manual triggering of a Publication notification from XDPS to Cochrane.](https://jira.wiley.com/browse/XDPS-2490)
   * External User (from Cochrane for example)
     * Test editorial in stage
-      * Put editorial package into wiley-verification folder (on qa/or/sit/prod?) - as a result it is published into HW (Semantico) stage
+      * Put editorial package into wiley-verification folder (on qa/or/sit/prod?) - as a result it is published into HW (Semantico) stage 
   * Administrator
     * MeSH yearly updates processing
     * Syncronize SIT with Prod database plus local files
     * [Application deployment](https://github.com/dedreval/xdps-docs/wiki/Application-deployment)
     * Add someone to prod/qa email notifications
     * Cleanup invalid or failed packages
-    * Publish Editorial to HW Stage manually
+      * Lookup for status (database)
+      * [Optoinal] Cancel process - via UI - if event not received
 ## Data Formats
 * [XDPS data storage](https://github.com/dedreval/xdps-docs/wiki/XDPS-data-storage)
 * Input packages
