@@ -72,4 +72,4 @@
 * Input events
 * Notifications
 ## Glossary
-## Appendix A Content processing flow diagram
+## Appendix [Content processing flow](https://github.com/dedreval/xdps-docs/wiki/Content-processing-flow-diagram)
