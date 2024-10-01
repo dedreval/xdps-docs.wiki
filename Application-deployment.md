@@ -17,7 +17,7 @@
 * Navigate to XML Database Publishing System > Admin and use "Reload Configuration" link to apply properties change
 ## Build and deploy
 * Connect via ssh to cochranedev.wiley.com as ctuser
-* Go to /CT/build/xdps
+* Go to /CT/build
 * Run build.sh to compile project archives
 * Run one of configurations for required environment like remote_qa_SIT.sh to deploy qa component on SIT for example
 ## Post-deployment steps
