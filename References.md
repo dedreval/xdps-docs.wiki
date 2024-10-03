@@ -5,6 +5,8 @@
 * [XDPS Environments Versions](https://confluence.wiley.com/display/CCP/XDPS+Environments+Versions)
 * [Description, dataflow and components diagram](https://confluence.wiley.com/pages/viewpage.action?spaceKey=CCP&title=XDPS)
 * [Servers list](https://confluence.wiley.com/display/DEVOPS/XDPS+Servers)
-* [Cochrane docs ](https://documentation.cochrane.org/display/CD/Retiring+the+Publish+When+Ready+API)
+* [Cochrane docs (requires authentication)](https://documentation.cochrane.org/display/CD/Retiring+the+Publish+When+Ready+API)
+* [Cochrane docs (offline)](https://github.com/user-attachments/files/17242825/CD-RetiringthePublishWhenReadyAPI-230924-1910-16.pdf)
 * [XDPS: Migration to AS notification system](https://confluence.wiley.com/pages/viewpage.action?spaceKey=CCP&title=XDPS%3A+Migration+to+AS+notification+system)
 * [NASSO to MS App Proxy migration check list](https://confluence.wiley.com/display/ISC/Migration+check+list)
+
