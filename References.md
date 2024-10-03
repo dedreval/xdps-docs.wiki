@@ -1,3 +1,4 @@
+* [How to deploy XDPS app to Local server (on Windows)](https://github.com/wiley/XDPS/wiki/How-to-deploy-XDPS-app-to-Local-server-(on-Windows))
 * [Support new content delivery method ](https://confluence.wiley.com/display/CCP/Q4+21+-+Complete+-+EMS%3A+Support+new+content+delivery+method)
 * [XDPS architecture analysis (year 2021)](https://confluence.wiley.com/display/CCP/XDPS+architecture+analysis)
 * [KANBAN Board](https://jira.wiley.com/secure/RapidBoard.jspa?rapidView=4883&selectedIssue=XDPS-2478#)
