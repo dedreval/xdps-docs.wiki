@@ -32,10 +32,10 @@
   | aries | FLOW | CD011044.pub3 | Publishing Started | 1 [20] | R UPDATED_CON_CHANGED   clReviewIntervention [v.3.0]   [COCHRANEEMD-2022-00687]
   | aries | FLOW | CD011044.pub3 | Created | 1 [19] | R UPDATED_CON_CHANGED   clReviewIntervention [v.3.0]   [COCHRANEEMD-2022-00687]
   | aries | FLOW | CD011044.pub3 | Saved | 1 [18] | R UPDATED_CON_CHANGED   clReviewIntervention [v.3.0]   [COCHRANEEMD-2022-00687]
-  | system | PROCESS | RenderFOP | Process completed |   | process id=4, SUCCESSFUL
-5  | system | FILE | cemd_07bacd22-2160-4af5-a4a6-0a9beef46753.zip | Rendering completed |   | processId=5, plan=pdf_fop [4],   success=true, completed=true
-5  | aries | FLOW | CD011044.pub3 | Rendered | 1 [15] | R UPDATED_CON_CHANGED   clReviewIntervention [v.3.0]   [COCHRANEEMD-2022-00687]
-5 | system | PROCESS | RenderFOP | Process started |   | process id=4, STARTED
+6  | system | PROCESS | RenderFOP | Process completed |   | process id=4, SUCCESSFUL
+6  | system | FILE | cemd_07bacd22-2160-4af5-a4a6-0a9beef46753.zip | Rendering completed |   | processId=5, plan=pdf_fop [4],   success=true, completed=true
+6  | aries | FLOW | CD011044.pub3 | Rendered | 1 [15] | R UPDATED_CON_CHANGED   clReviewIntervention [v.3.0]   [COCHRANEEMD-2022-00687]
+6 | system | PROCESS | RenderFOP | Process started |   | process id=4, STARTED
 4  | system | PROCESS | JatsToWml3gConversion | Process completed |   | process id=3, SUCCESSFUL
 4  | aries | FLOW | CD011044.pub3 | Converted | 1 [12] | R UPDATED_CON_CHANGED   clReviewIntervention [v.3.0]   [COCHRANEEMD-2022-00687]
 4  | system | PROCESS | JatsToWml3gConversion | Process started |   | process id=3, STARTED
