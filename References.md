@@ -11,4 +11,8 @@
 * [Cochrane docs (offline)](https://github.com/user-attachments/files/17242825/CD-RetiringthePublishWhenReadyAPI-230924-1910-16.pdf)
 * [XDPS: Migration to AS notification system](https://confluence.wiley.com/pages/viewpage.action?spaceKey=CCP&title=XDPS%3A+Migration+to+AS+notification+system)
 * [NASSO to MS App Proxy migration check list](https://confluence.wiley.com/display/ISC/Migration+check+list)
+* [Q4 21 - Complete - EMS: Support new content delivery method](https://confluence.wiley.com/display/CCP/Q4+21+-+Complete+-+EMS%3A+Support+new+content+delivery+method)
+* [Q2 21 - Complete - Support Versioning for Cochrane Reviews and Protocols](https://confluence.wiley.com/display/CCP/Q2+21+-+Complete+-+Support+Versioning+for+Cochrane+Reviews+and+Protocols)
+* [XDPS: Enhance Publication Flow Solution](https://confluence.wiley.com/display/CCP/XDPS%3A+Enhance+Publication+Flow+Solution)
+* [Content Publication Diagrams](https://confluence.wiley.com/display/ECLIB/Content+Publication+Diagrams)
 
