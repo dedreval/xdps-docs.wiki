@@ -21,6 +21,7 @@ To deploy application to non-prod environment navigate to https://jenkins.aws.wi
 
 Click "Build"
 
-![image](https://github.com/user-attachments/assets/fd67b3c8-4aab-4b92-bb90-34a5142cd058)
+![image](https://github.com/user-attachments/assets/a9194133-9d42-4391-aeb5-0460c98251cd)
+
 
 # Build and run XDPS locally
