@@ -216,17 +216,17 @@ exec /opt/jboss/jboss-eap-7.4/bin/standalone.sh \
 Again, for local testing these variables should be set manually
 ```
 ...
-                <datasource jta="true" jndi-name="java:jboss/datasources/CochraneCmsDS" pool-name="CochraneCmsDS">
-                    <connection-url>jdbc:mysql://xdps-app-dev.clgqhpadyojf.us-east-1.rds.amazonaws.com:3306/cochrane_cms?rewriteBatchedStatements=true</connection-url>
-                    <driver>mysql</driver>
-                    <transaction-isolation>TRANSACTION_REPEATABLE_READ</transaction-isolation>
-                    <pool>
-                        <min-pool-size>10</min-pool-size>
-                        <max-pool-size>50</max-pool-size>
-                        <flush-strategy>FailingConnectionOnly</flush-strategy>
-                    </pool>
-                    <security>
-                        <user-name>${env.DATABASE_USERNAME}</user-name>
-                        <password>${env.DATABASE_PASSWORD}</password>
-                    </security>
+<datasource jta="true" jndi-name="java:jboss/datasources/CochraneCmsDS" pool-name="CochraneCmsDS">
+   <connection-url>jdbc:mysql://xdps-app-dev.clgqhpadyojf.us-east-1.rds.amazonaws.com:3306/cochrane_cms?rewriteBatchedStatements=true</connection-url>
+      <driver>mysql</driver>
+      <transaction-isolation>TRANSACTION_REPEATABLE_READ</transaction-isolation>
+      <pool>
+         <min-pool-size>10</min-pool-size>
+         <max-pool-size>50</max-pool-size>
+         <flush-strategy>FailingConnectionOnly</flush-strategy>
+      </pool>
+      <security>
+         <user-name>${env.DATABASE_USERNAME}</user-name>
+         <password>${env.DATABASE_PASSWORD}</password>
+...
 ```
