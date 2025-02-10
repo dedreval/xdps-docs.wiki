@@ -6,7 +6,7 @@ XDPS image builds in two steps which are
 
 # Dockerfile content
 
-## DOWNLOAD step
+## Download step
 
 ```
 FROM registry.access.redhat.com/ubi8/openjdk-8:1.20-2.1729105708 AS downloader
@@ -34,7 +34,7 @@ RUN curl -L -o ${TMP}/${PATCH_ARCHIVE} ${PATCH_ARCHIVE_URL}
 RUN curl -L -o ${TMP}/${JBOSS_ARCHIVE} ${JBOSS_ARCHIVE_URL}
 ```
 
-## BUILD step
+## Build step
 
 ```
 FROM registry.access.redhat.com/ubi8/openjdk-8:1.20-2.1729105708
