@@ -11,4 +11,17 @@ Build result and new application version are here
 
 # Deploy application using Jenkins
 
+To deploy application to non-prod environment navigate to https://jenkins.aws.wiley.com/job/CCP/job/deploy/job/deploy-nonprod and
+
+1. Click "Build with Parameters"
+2. Select "xdps/xdps-app" from dropdown applications list
+3. Select application version (newest by default on the top)
+4. Select environment
+5. Set "gis" account
+
+Click "Build"
+
+![image](https://github.com/user-attachments/assets/d2da6553-d191-444a-b4f2-c220619f2aa1)
+
+
 # Build and run XDPS locally
