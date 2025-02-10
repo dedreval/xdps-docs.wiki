@@ -5,6 +5,10 @@ and click Build Now button.
 
 ![image](https://github.com/user-attachments/assets/d80da094-bd39-47ad-82fb-f45a30e7b186)
 
+Build result and new application version are here
+
+![image](https://github.com/user-attachments/assets/53eea3da-2f18-4d97-9147-81caed12b8e8)
+
 # Deploy application using Jenkins
 
 # Build and run XDPS locally
