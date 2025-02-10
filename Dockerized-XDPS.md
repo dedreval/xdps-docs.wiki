@@ -169,3 +169,42 @@ EXPOSE 8080 8443 9990 8787
 
 CMD ["/opt/jboss/entrypoint.sh"]
 ```
+
+# Environment variables usage
+
+## In startup script
+```
+#!/bin/sh
+```
+**ENV_NAME** is provided by Jenkins job and could have values dev, qa, sit and prod
+Also, for local testing you could also use value "local"
+```
+cp /opt/config/xdps-app/${ENV_NAME}/truststore.ks /CT/truststore.ks
+cp /opt/config/xdps-app/${ENV_NAME}/known_hosts /CT/.ssh/known_hosts
+```
+**ID_RSA_BASE64** and **ID_PERICLES_BASE64** are stored as environment specific Vault secrets and substituted automatically by Jenkins job.
+```
+echo ${ID_RSA_BASE64} | base64 --decode > /CT/.ssh/id_rsa
+echo ${ID_PERICLES_BASE64} | base64 --decode > /CT/.ssh/pericles-sftp.pem
+
+chmod 600 /CT/.ssh/id_rsa
+chmod 644 /CT/.ssh/known_hosts
+chmod 600 /CT/.ssh/pericles-sftp.pem
+```
+export JAVA_OPTS="$JAVA_OPTS \
+-Xbootclasspath/p:\
+/opt/jboss/jboss-eap-7.4/modules/system/layers/base/org/jboss/logmanager/main/jboss-logmanager-2.1.18.Final-redhat-00001.jar:\
+/opt/jboss/jboss-eap-7.4/modules/system/layers/base/org/wildfly/common/main/wildfly-common-1.5.4.Final-redhat-00001.jar \
+-Djava.util.logging.manager=org.jboss.logmanager.LogManager \
+-Djava.awt.headless=true \
+-Djboss.modules.system.pkgs=org.jboss.byteman,org.jboss.logmanager \
+-Djavax.net.ssl.trustStore=/CT/truststore.ks \
+-Djavax.net.ssl.trustStorePassword=abc123 \
+-Djava.net.preferIPv4Stack=true \
+-Dfile.encoding=UTF-8 \
+-Dcom.sun.jersey.server.impl.cdi.lookupExtensionInBeanManager=true"
+
+exec /opt/jboss/jboss-eap-7.4/bin/standalone.sh \
+  -Djboss.server.config.url=file:///opt/config/xdps-app/${ENV_NAME}/ \
+  -Djboss.server.config.dir=/opt/config/xdps-app/${ENV_NAME}/ \
+  -Djboss.server.log.dir=/opt/logs/
