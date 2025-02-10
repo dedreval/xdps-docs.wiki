@@ -191,6 +191,8 @@ chmod 600 /CT/.ssh/id_rsa
 chmod 644 /CT/.ssh/known_hosts
 chmod 600 /CT/.ssh/pericles-sftp.pem
 ```
+**JAVA_OPTS** is JVM related part of of startup command and it is stored separately for each environment in github project do-contenttech-appcfg on paths like envfiles/dev/xdps-app/envfile
+```
 export JAVA_OPTS="$JAVA_OPTS \
 -Xbootclasspath/p:\
 /opt/jboss/jboss-eap-7.4/modules/system/layers/base/org/jboss/logmanager/main/jboss-logmanager-2.1.18.Final-redhat-00001.jar:\
@@ -208,3 +210,4 @@ exec /opt/jboss/jboss-eap-7.4/bin/standalone.sh \
   -Djboss.server.config.url=file:///opt/config/xdps-app/${ENV_NAME}/ \
   -Djboss.server.config.dir=/opt/config/xdps-app/${ENV_NAME}/ \
   -Djboss.server.log.dir=/opt/logs/
+```
