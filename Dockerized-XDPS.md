@@ -1,8 +1,8 @@
 # Steps
 
 XDPS image builds in two steps which are
-- Application server and patches download step - required as a separate step because archives are quite big and takes time to download so better keep them cached
-- Application building step - since application build requires JBboss libraries, build and deployment are combined.
+- Application server and patches **download **step - required as a separate step because archives are quite big and takes time to download so better keep them cached
+- Application **building **step - since application build requires JBboss libraries, build and deployment are combined.
 
 # Dockerfile content
 
