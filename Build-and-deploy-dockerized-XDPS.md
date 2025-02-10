@@ -30,3 +30,9 @@ Wait for process to finish
 Deployment to **production** environment is the same with form here - https://jenkins.aws.wiley.com/job/CCP/job/deploy/job/deploy-prod
 
 # Build and run XDPS locally
+
+Local testing was done using docker engine installed on WSL. For local build and deployment adjust docker-compose.yaml accordingly - setting database credentials and other environment variables. Navigate to project location and run
+```
+docker-compose up
+```
+After build finishes, application will be available at http://localhost:8080/CochraneCMS-web/app
