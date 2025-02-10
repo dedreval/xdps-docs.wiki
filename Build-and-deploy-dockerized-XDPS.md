@@ -11,7 +11,7 @@ Build result and new application version are here
 
 # Deploy application using Jenkins
 
-To deploy application to non-prod environment navigate to https://jenkins.aws.wiley.com/job/CCP/job/deploy/job/deploy-nonprod and
+To deploy application to **non-prod environment** navigate to https://jenkins.aws.wiley.com/job/CCP/job/deploy/job/deploy-nonprod and
 
 1. Click "Build with Parameters"
 2. Select "xdps/xdps-app" from dropdown applications list
@@ -23,5 +23,10 @@ Click "Build"
 
 ![image](https://github.com/user-attachments/assets/a9194133-9d42-4391-aeb5-0460c98251cd)
 
+Wait for process to finish
+
+![image](https://github.com/user-attachments/assets/66a9b14b-2378-4360-adfa-4f3f7e20332b)
+
+Deployment to **production** environment is the same with form here - https://jenkins.aws.wiley.com/job/CCP/job/deploy/job/deploy-prod
 
 # Build and run XDPS locally
