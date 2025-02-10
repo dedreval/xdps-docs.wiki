@@ -122,6 +122,7 @@ RUN find ${CT} -type f -exec dos2unix {} +
 RUN find ${CT} -name "*.sh" -exec chmod u+x {} +
 ```
 Copying application source code for ant build
+```
 COPY .git .git
 COPY CmsQaService CmsQaService
 COPY CmsRenderService CmsRenderService
@@ -148,7 +149,8 @@ Copying container configurations for all environments
 RUN  mkdir -p ${CONFIG_ROOT}
 COPY Setup/config/. ${CONFIG_ROOT}
 ```
-#   Switching to service user
+Changing application resources ownership to application user
+```
 RUN groupadd -g 2000 ${APP_USER} && useradd ${APP_USER} -u 2000 -g ${APP_USER} -d ${CT} -m
 RUN chown -R ${APP_USER}:${APP_USER} ${JBOSS_ROOT}
 RUN chown -R ${APP_USER}:${APP_USER} ${TMP}
@@ -156,9 +158,14 @@ RUN chown -R ${APP_USER}:${APP_USER} ${CONTENT_ROOT}
 RUN chown -R ${APP_USER}:${APP_USER} ${LOGS_ROOT}
 RUN chown -R ${APP_USER}:${APP_USER} ${CT}
 RUN chown -R ${APP_USER}:${APP_USER} ${CONFIG_ROOT}
-
+```
+Swithcing current user to application user
+```
 USER ${APP_USER}
-
+```
+Starting application server
+```
 EXPOSE 8080 8443 9990 8787
 
 CMD ["/opt/jboss/entrypoint.sh"]
+```
