@@ -80,57 +80,74 @@ RUN mv /opt/apache-ant-1.10.14 /opt/ant
 RUN ln -s /opt/ant/bin/ant /usr/bin/ant
 RUN rm ${TMP}/${ANT_ARCHIVE}
 ```
-Install initial jboss version
+Installing initial jboss version
 ```
 COPY --from=downloader ${TMP}/${JBOSS_ARCHIVE} ${TMP}/${JBOSS_ARCHIVE}
 RUN unzip ${TMP}/${JBOSS_ARCHIVE} -d ${JBOSS_ROOT}
 ```
-Copying JBoss patch archive, jboss patch script, 
+Copying JBoss patch archive downloaded during previous step
 ```
 COPY --from=downloader ${TMP}/${PATCH_ARCHIVE} ${TMP}/${PATCH_ARCHIVE}
+```
+Copying jboss patch script and application server startup scripts from project 
+```
 COPY Setup/patch-jboss.sh /opt/patch-jboss.sh
 COPY Setup/entrypoint.sh /opt/jboss/entrypoint.sh
+```
+Making patch and startup scripts executable
+```
 RUN chmod +x /opt/patch-jboss.sh
 RUN dos2unix /opt/patch-jboss.sh
 RUN chmod +x /opt/jboss/entrypoint.sh
 RUN dos2unix /opt/jboss/entrypoint.sh
 RUN /opt/patch-jboss.sh ${JBOSS_HOME} ${TMP}
 ```
-#   Add missing libraries
+Add missing libraries from project to application server
+```
 COPY --from=downloader ${TMP}/${MYSQL_DRIVER} ${JBOSS_HOME}/standalone/deployments/${MYSQL_DRIVER}
 COPY CochraneCMS/lib/modules ${JBOSS_HOME}/modules
 COPY CmsQaService/lib/modules ${JBOSS_HOME}/modules
 COPY CmsRenderService/lib/modules ${JBOSS_HOME}/modules
-
-#   Add resources
+```
+Adding resources from project
+```
 COPY Setup/ct-scripts/. ${CT}
 COPY CochraneCMS/resources/. ${COCHRANE_RES}
 COPY CmsQaService/resources/. ${COCHRANE_RES}
 COPY CmsRenderService/resources/. ${COCHRANE_RES}
-
-#   Make scripts executable
+```
+Making scripts executable and fixing line breaks
+```
 RUN find ${CT} -type f -exec dos2unix {} +
 RUN find ${CT} -name "*.sh" -exec chmod u+x {} +
-
-#   Copy code for ant build
+```
+Copying application source code for ant build
 COPY .git .git
 COPY CmsQaService CmsQaService
 COPY CmsRenderService CmsRenderService
 COPY CochraneCMS CochraneCMS
 COPY Configurator Configurator
-
-#   Run ant build
+```
+Building and deploying application
+```
 RUN git config --global safe.directory /workspace
 RUN ant docker-deploy -Dhost=docker -Djboss.home=${JBOSS_HOME} -buildfile /workspace/CochraneCMS/build-docker.xml
 RUN ant docker-deploy -Dhost=docker -Djboss.home=${JBOSS_HOME} -buildfile /workspace/CmsQaService/build-docker.xml
 RUN ant docker-deploy -Dhost=docker -Djboss.home=${JBOSS_HOME} -buildfile /workspace/CmsRenderService/build-docker.xml
+```
+Cleaning workspace
+```
 RUN rm -rf /workspace
+```
+Deleting default JBoss configuration
+```
 RUN rm -rf $JBOSS_HOME/standalone/configuration
-
-#   Copy container config
+```
+Copying container configurations for all environments
+```
 RUN  mkdir -p ${CONFIG_ROOT}
 COPY Setup/config/. ${CONFIG_ROOT}
-
+```
 #   Switching to service user
 RUN groupadd -g 2000 ${APP_USER} && useradd ${APP_USER} -u 2000 -g ${APP_USER} -d ${CT} -m
 RUN chown -R ${APP_USER}:${APP_USER} ${JBOSS_ROOT}
