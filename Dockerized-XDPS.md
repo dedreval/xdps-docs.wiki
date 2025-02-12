@@ -252,7 +252,7 @@ ARG PATCH_ARCHIVE=jboss-eap-**7.4.18**-patch.zip
 ...
 ARG JBOSS_HOME=/opt/jboss/jboss-eap-**7.4**
 ```
-Update patch version in patch installation script
+Update patch version in patch installation script - patch-jboss.sh
 ```
 #!/bin/bash
 $JBOSS_HOME/bin/standalone.sh -c=standalone-full.xml &
