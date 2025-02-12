@@ -230,3 +230,11 @@ Again, for local testing these variables should be set manually
          <password>${env.DATABASE_PASSWORD}</password>
 ...
 ```
+# To change JBoss or patch version
+Get new JBoss or JBoss patch version on redhat site (authentiation required) - https://access.redhat.com/jbossnetwork/restricted/listSoftware.html
+![image](https://github.com/user-attachments/assets/1b85710f-4f10-4023-bd80-d1c2d93ef11c)
+Upload artifacts to Wiley repository 
+https://artifactory.aws.wiley.com/ui/repos/tree/General/thirdparty/3rdparty/xdps/jboss/7.4/patch
+![image](https://github.com/user-attachments/assets/b57d9c13-a62b-4336-9b1e-b3a79fa73d1e)
+
+
