@@ -239,4 +239,38 @@ Upload artifacts to [Wiley repository](https://artifactory.aws.wiley.com/ui/repo
 
 ![image](https://github.com/user-attachments/assets/b57d9c13-a62b-4336-9b1e-b3a79fa73d1e)
 
+Update patch or server versions in Dockerfile:
+```
+ARG JBOSS_ARCHIVE=jboss-eap-**7.4.0**.zip
+ARG PATCH_ARCHIVE=jboss-eap-**7.4.18**-patch.zip
 
+ARG JBOSS_ARCHIVE_URL=${ARTIFACTORY}/thirdparty/3rdparty/xdps/jboss/**7.4**/server/jboss-eap-**7.4.0**.zip
+ARG PATCH_ARCHIVE_URL=${ARTIFACTORY}/thirdparty/3rdparty/xdps/jboss/**7.4**/patch/jboss-eap-**7.4.18**-patch.zip
+...
+ARG JBOSS_ARCHIVE=jboss-eap-**7.4.0**.zip
+ARG PATCH_ARCHIVE=jboss-eap-**7.4.18**-patch.zip
+...
+ARG JBOSS_HOME=/opt/jboss/jboss-eap-**7.4**
+```
+Update patch version in patch installation script
+```
+#!/bin/bash
+$JBOSS_HOME/bin/standalone.sh -c=standalone-full.xml &
+sleep 30
+$JBOSS_HOME/bin/jboss-cli.sh --connect --command='patch apply /TMP/jboss-eap-**7.4.18**-patch.zip'
+$JBOSS_HOME/bin/jboss-cli.sh --connect --command=:shutdown
+```
+If server version changed - update it in startup script entrypoint.sh
+```
+#!/bin/sh
+...
+export JAVA_OPTS="$JAVA_OPTS \
+-Xbootclasspath/p:\
+/opt/jboss/jboss-eap-**7.4**/modules/system/layers/base/org/jboss/logmanager/main/jboss-logmanager-2.1.18.Final-redhat-00001.jar:\
+/opt/jboss/jboss-eap-**7.4**/modules/system/layers/base/org/wildfly/common/main/wildfly-common-1.5.4.Final-redhat-00001.jar \
+...
+
+exec /opt/jboss/jboss-eap-**7.4**/bin/standalone.sh \
+  -Djboss.server.config.url=file:///opt/config/xdps-app/${ENV_NAME}/ \
+...
+```
