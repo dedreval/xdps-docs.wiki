@@ -231,7 +231,7 @@ Again, for local testing these variables should be set manually
 ...
 ```
 # To change JBoss or patch version
-Get new JBoss or JBoss patch version on [RedHat site](https://access.redhat.com/jbossnetwork/restricted/listSoftware.html) (authentiation required)
+Get new JBoss or JBoss patch version on [RedHat site](https://access.redhat.com/jbossnetwork/restricted/listSoftware.html) (authentication required)
 
 ![image](https://github.com/user-attachments/assets/1b85710f-4f10-4023-bd80-d1c2d93ef11c)
 
