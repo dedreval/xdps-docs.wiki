@@ -1,5 +1,3 @@
-# Monthly MeSH Update – Summary
-
 Summary of the **monthly MeSH update** (“Download Meshterms”) procedure: steps, resources (remote/local files), database tables, triggers, and success/error flows.
 
 **Code:** XDPS/CochraneCMS (MedlineDownloader, MeshtermDownloader, MeshtermManager, MonthlyMeshtermExecutor, MonthlyMeshTermsPackageGenerator, etc.).  
