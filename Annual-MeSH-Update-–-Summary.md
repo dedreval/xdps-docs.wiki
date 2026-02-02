@@ -1,5 +1,3 @@
-# Annual MeSH Update – Summary
-
 Summary of the **annual MeSH update** procedure: clear steps, what happens at each step, structures involved (remote files, local files, database tables/rows), and success vs error flows.
 
 **Source:** Wiki "How to perform annual MeSH update" (e.g. saved as `C:\Tickets\XDPS-2646\How to perform annual MeSH update · wiley_XDPS Wiki.html`).  
