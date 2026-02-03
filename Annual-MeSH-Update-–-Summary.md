@@ -25,14 +25,33 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
 
 - **1.1 Load term2num resources**
   - **Remote:** NLM FTP `nlmpubs.nlm.nih.gov` (or property-configured host). Files: `descYYYY.zip` / `descYYYY.xml`, `qYYYY.bin`, `qualYYYY.xml`, `mtreesYYYY.bin` (YYYY = current year).
-  - **Local (download):** `RESOURCES_TERM2NUM_DOWNLOADS` (e.g. `/CT/CochraneCMS/cms/term2num/downloaded`). FTP download via `Term2NumHelper.downloadMeshResources()`; zips unzipped to same dir.
+  - **Local (download):** `RESOURCES_TERM2NUM_DOWNLOADS` (e.g. `/CT/CochraneCMS/cms/term2num/downloaded`). FTP download via `Term2NumHelper.downloadMeshResources()` places files (possibly .zip) in this dir. Zips are **unzipped to the same dir during the Rebuild stage** (at the start of `makeTerm2Num()`, before building the mtree map and running Perl), not during download.
   - **DB:** None.
 - **1.2 Rebuild term2num**
   - **Input (local):** Downloaded files in term2num/downloaded + Perl scripts dir (`TERM2NUM_PERLSCRIPTS`), e.g. `map_desc2treenum.pl`, `gen_qualifier_config.pl`.
   - **Process:** Build **mtree nums map** from `mtreesYYYY.bin`, descriptor list from `descYYYY.xml`, PA tree file, full tree file; run `gen_qualifier_config.pl` (qualifiers), then `map_desc2treenum.pl` → produces **term2num.xml** and **term2num.xsl**.
-  - **What is the mtree nums map?** An in-memory map **descriptor → list of MeSH tree numbers** (Pharmacological Action subtree only, codes starting with D27). It is built by parsing `mtreesYYYY.bin` line by line (each line is `descriptor;treeNumber`); only tree numbers starting with `D27` are kept. The map is used when parsing `descYYYY.xml` to attach those PA tree numbers to descriptors, and is also written into an intermediate `.pa.` file that is concatenated with the mtrees file to form the full tree input for `map_desc2treenum.pl`.
+  - **What is the mtree nums map?** An in-memory map built from **mtreesYYYY.bin** in Java (`Term2NumHelper.createMTreeNumsMap()`):
+    - **Source:** `mtreesYYYY.bin` – one line per (descriptor, tree number) pair. Each line is split on `;`: first part = key, second part = tree number.
+    - **Keys:** The **first field** of each line (before `;`) – in NLM’s format this is typically the **descriptor identifier** (e.g. descriptor name or Descriptor UI) as it appears in the file.
+    - **Values:** A **list of MeSH tree numbers** that start with **D27** (Pharmacological Action subtree only). For each line, if the tree number starts with `D27`, it is added to the list for that key; other tree numbers are ignored.
+    - **Type:** `Map<String, ArrayList<String>>` – key = descriptor (string from file), value = list of D27 tree numbers (e.g. `D27.505.954.122.085`).
+    - **Use:** The map is written (as string) into an intermediate **PA tree file** (`mtreesYYYY.pa.bin`); that file is concatenated with the original `mtreesYYYY.bin` to form **mtreesYYYY.full.bin**, which is the tree source passed to **map_desc2treenum.pl**. In Java, the map was also intended for use when parsing `descYYYY.xml` to attach PA tree numbers to descriptors (in `DescriptorRecordParser.supTreeNumbers()`), but that path is currently disabled.
+  - **What is the descriptor list from descYYYY.xml?** It is built by parsing **descYYYY.xml** with **DescriptorRecordParser** (SAX) in Java. In the current code, the only place that adds to this list is `supTreeNumbers()` (when a descriptor has a `PharmacologicalActionList` and the map has PA numbers for the referred-to descriptor); that method is disabled (`if (true) return;`), so the descriptor list is typically **empty**. When enabled, each entry would be a line of the form `descriptorName;paTreeNumber.descUI`. Those lines are appended to the PA tree file so that the Perl script sees **supplementary (PA) descriptor–treeNumber lines** in the full tree file. So the “descriptor list” is not a list of all descriptors from descYYYY.xml; it is a list of **extra lines** (PA supplement) for the combined tree file.
   - **Output (local):** `RESOURCES_TERM2NUM_OUTPUT` (e.g. `/CT/CochraneCMS/rendering/CDTS/xdps`): **term2num.xml**, **term2num.xsl**. Manual: copy to render server; rename previous **term2num.xml** → **term2num_old.xml**.
   - **DB:** None.
+
+  **Obsolete / legacy steps (Step 1 Rebuild)**
+
+  The following parts of the Rebuild flow are **legacy** and add no useful data in the current code. They can be simplified or dropped:
+
+  1. **PA tree file (mtreesYYYY.pa.bin) and full tree file (mtreesYYYY.full.bin)**  
+     The .pa.bin file contains only `map.toString()` (the Java mtree nums map). That map is a D27-only subset of data already present in mtrees.bin, in a format (e.g. `{key=value, ...}`) that the Perl script does **not** parse as valid `Term;Code` lines. The Perl script gets all descriptor → tree-number data from the **mtrees.bin** part of the full file; the .pa.bin block does not add correct data and can produce garbage entries. **You can drop .pa.bin from the pipeline and pass only mtrees.bin** (no concatenation with .pa.bin) to **map_desc2treenum.pl**; term2num.xml/xsl would be the same or cleaner, with no garbage from the map dump.
+
+  2. **Descriptor list from descYYYY.xml**  
+     The only code that adds to this list is `DescriptorRecordParser.supTreeNumbers()` (PA supplement lines). That method is **disabled** (`if (true) return;`), so the descriptor list is always empty and no supplementary lines are written to .pa.bin. The PA-supplement design (giving descriptors extra D27 tree numbers from PharmacologicalActionList in descYYYY.xml) is therefore unused.
+
+  3. **Building the mtree nums map (D27-only)**  
+     The map’s only use in the current flow is to write .pa.bin. The map is not consumed by the Perl script in a useful way (the script reads mtrees.bin directly). If .pa.bin is dropped, building this map could be skipped as well, unless re-enabling the PA supplement (supTreeNumbers) is planned.
 
 - **What is in term2num.xml and term2num.xsl, and how are they used?**
 
@@ -190,7 +209,7 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
 
 | Path / file | Step | Direction | Purpose |
 |-------------|------|-----------|--------|
-| `RESOURCES_TERM2NUM_DOWNLOADS` (e.g. …/term2num/downloaded/) | 1 | in | Downloaded NLM files; unzipped here. |
+| `RESOURCES_TERM2NUM_DOWNLOADS` (e.g. …/term2num/downloaded/) | 1 | in | Downloaded NLM files (possibly .zip); unzipped here during Rebuild, not during download. |
 | `RESOURCES_TERM2NUM_OUTPUT` (e.g. …/rendering/CDTS/xdps/) | 1 | out | term2num.xml, term2num.xsl. |
 | Same dir (manual) | 1 | in/out | term2num_old.xml = backup of previous term2num.xml. |
 | `getTerm2NumFilePath("term2num.xml")` | 2 | in | New descriptor/tree map. |
