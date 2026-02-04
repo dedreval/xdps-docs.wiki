@@ -40,7 +40,7 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
   - **Output (local):** `RESOURCES_TERM2NUM_OUTPUT` (e.g. `/CT/CochraneCMS/rendering/CDTS/xdps`): **term2num.xml**, **term2num.xsl**. Manual: copy to render server; rename previous **term2num.xml** → **term2num_old.xml**.
   - **DB:** None.
 
-<img width="1099" height="949" alt="mtree generation portrait" src="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d0642" />
+<img alt="mtree generation portrait" src="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d0642" />
 
   **Obsolete / legacy steps (Step 1 Rebuild)**
 
@@ -130,7 +130,7 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
      - **initRecordDescriptors** – for each "not yet checked" record in RECORD_4_CHECK: read WML3G/legacy source from repo, regex-extract MeSH descriptor text (CDSR: `<MeSHdescriptor>…</MeSHdescriptor>` / `<MeSHcheckWord>…</MeSHcheckWord>`; CENTRAL: `<D>…</D>` / `<MCW>…</MCW>`), normalize (replace symbols, whitespace→underscore), insert **COCHRANE_MESHTERM_RECORD_DESCRIPTORS** (record_id, descriptor text).
   5. **createUpdateProcess(dbData, user)** – find "outdated" records (records that have at least one descriptor in RECORD_DESCRIPTORS that appears in CHANGED_DESCRIPTORS); save list to file **meshterm_outdated_records**; for CDSR, if property `cms.cochrane.meshterm.record.update.ml3g_to_ml3g.conversion.enabled` is true, start **Update MeSH in WML3G** process for those record IDs.
 
-<img width="1311" height="1436" alt="meshterm" src="https://github.com/user-attachments/assets/7d240407-2c26-4732-bc97-339f9b5f6a2b" />
+<img alt="meshterm" src="https://github.com/user-attachments/assets/7d240407-2c26-4732-bc97-339f9b5f6a2b" />
 
 - **Output (local):**  
   - **meshterm_outdated_records** – path `FilePathCreator.getMeshtermRecordUpdatedFilePath(dbName)` = `<entire-dir>/<dbName>/meshterm_outdated_records` (filename from `cms.cochrane.meshterm.record.update.file_name`, default `meshterm_outdated_records`). One line per outdated record (doi or name).
