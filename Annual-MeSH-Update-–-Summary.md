@@ -40,6 +40,8 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
   - **Output (local):** `RESOURCES_TERM2NUM_OUTPUT` (e.g. `/CT/CochraneCMS/rendering/CDTS/xdps`): **term2num.xml**, **term2num.xsl**. Manual: copy to render server; rename previous **term2num.xml** → **term2num_old.xml**.
   - **DB:** None.
 
+<img width="1099" height="949" alt="mtree generation portrait" src="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d0642" />
+
   **Obsolete / legacy steps (Step 1 Rebuild)**
 
   The following parts of the Rebuild flow are **legacy** and add no useful data in the current code. They can be simplified or dropped:
