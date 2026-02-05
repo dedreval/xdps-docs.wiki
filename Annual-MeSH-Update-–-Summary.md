@@ -136,13 +136,7 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
      - **initRecordDescriptors** – for each "not yet checked" record in RECORD_4_CHECK: read WML3G/legacy source from repo, regex-extract MeSH descriptor text (CDSR: `<MeSHdescriptor>…</MeSHdescriptor>` / `<MeSHcheckWord>…</MeSHcheckWord>`; CENTRAL: `<D>…</D>` / `<MCW>…</MCW>`), normalize (replace symbols, whitespace→underscore), insert **COCHRANE_MESHTERM_RECORD_DESCRIPTORS** (record_id, descriptor text).
   5. **createUpdateProcess(dbData, user)** – find "outdated" records (records that have at least one descriptor in RECORD_DESCRIPTORS that appears in CHANGED_DESCRIPTORS); save list to file **meshterm_outdated_records**; for CDSR, if property `cms.cochrane.meshterm.record.update.ml3g_to_ml3g.conversion.enabled` is true, start **Update MeSH in WML3G** process for those record IDs.
 
-<a href="https://github.com/user-attachments/assets/86291db0-b89f-44bf-a609-d8bb27b977df">
-  <img
-    alt="meshterm"
-    src="https://github.com/user-attachments/assets/86291db0-b89f-44bf-a609-d8bb27b977df"
-    style="max-width:100%; height:auto;"
-  />
-</a>
+<img width="1968" height="2061" alt="meshterm (5)" src="https://github.com/user-attachments/assets/4cc74dca-975a-468e-b194-da4c3f9e6f3d" />
 
 - **Output (local):**  
   - **meshterm_outdated_records** – path `FilePathCreator.getMeshtermRecordUpdatedFilePath(dbName)` = `<entire-dir>/<dbName>/meshterm_outdated_records` (filename from `cms.cochrane.meshterm.record.update.file_name`, default `meshterm_outdated_records`). One line per outdated record (doi or name).
