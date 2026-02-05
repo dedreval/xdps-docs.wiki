@@ -136,10 +136,10 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
      - **initRecordDescriptors** – for each "not yet checked" record in RECORD_4_CHECK: read WML3G/legacy source from repo, regex-extract MeSH descriptor text (CDSR: `<MeSHdescriptor>…</MeSHdescriptor>` / `<MeSHcheckWord>…</MeSHcheckWord>`; CENTRAL: `<D>…</D>` / `<MCW>…</MCW>`), normalize (replace symbols, whitespace→underscore), insert **COCHRANE_MESHTERM_RECORD_DESCRIPTORS** (record_id, descriptor text).
   5. **createUpdateProcess(dbData, user)** – find "outdated" records (records that have at least one descriptor in RECORD_DESCRIPTORS that appears in CHANGED_DESCRIPTORS); save list to file **meshterm_outdated_records**; for CDSR, if property `cms.cochrane.meshterm.record.update.ml3g_to_ml3g.conversion.enabled` is true, start **Update MeSH in WML3G** process for those record IDs.
 
-<a href="https://github.com/user-attachments/assets/7d240407-2c26-4732-bc97-339f9b5f6a2b">
+<a href="https://github.com/user-attachments/assets/86291db0-b89f-44bf-a609-d8bb27b977df">
   <img
     alt="meshterm"
-    src="https://github.com/user-attachments/assets/7d240407-2c26-4732-bc97-339f9b5f6a2b"
+    src="https://github.com/user-attachments/assets/86291db0-b89f-44bf-a609-d8bb27b977df"
     style="max-width:100%; height:auto;"
   />
 </a>
