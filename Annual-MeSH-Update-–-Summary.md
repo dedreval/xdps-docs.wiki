@@ -40,6 +40,8 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
   - **Output (local):** `RESOURCES_TERM2NUM_OUTPUT` (e.g. `/CT/CochraneCMS/rendering/CDTS/xdps`): **term2num.xml**, **term2num.xsl**. Manual: copy to render server; rename previous **term2num.xml** → **term2num_old.xml**.
   - **DB:** None.
 
+<img width="1504" height="1425" alt="mtree generation portrait" src="https://github.com/user-attachments/assets/91eed02c-12f7-4563-bedf-fcc3e1effbe1" />
+
 <a href="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d0642">
   <img
     alt="mtree generation portrait"
