@@ -138,7 +138,7 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
 
 <a href="https://github.com/user-attachments/assets/4cc74dca-975a-468e-b194-da4c3f9e6f3d">
   <img
-    alt="mtree generation portrait"
+    alt="meshterm"
     src="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d4cc74dca-975a-468e-b194-da4c3f9e6f3d"
     style="max-width:100%; height:auto;"
   />
