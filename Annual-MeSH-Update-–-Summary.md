@@ -40,12 +40,10 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
   - **Output (local):** `RESOURCES_TERM2NUM_OUTPUT` (e.g. `/CT/CochraneCMS/rendering/CDTS/xdps`): **term2num.xml**, **term2num.xsl**. Manual: copy to render server; rename previous **term2num.xml** → **term2num_old.xml**.
   - **DB:** None.
 
-<img width="1504" height="1425" alt="mtree generation portrait" src="https://github.com/user-attachments/assets/91eed02c-12f7-4563-bedf-fcc3e1effbe1" />
-
-<a href="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d0642">
+<a href="https://github.com/user-attachments/assets/91eed02c-12f7-4563-bedf-fcc3e1effbe1">
   <img
     alt="mtree generation portrait"
-    src="https://github.com/user-attachments/assets/5c59d50c-14cf-47b7-97d4-0a3afd1d0642"
+    src="https://github.com/user-attachments/assets/91eed02c-12f7-4563-bedf-fcc3e1effbe1"
     style="max-width:100%; height:auto;"
   />
 </a>
@@ -137,12 +135,11 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
        **Record** = one content item in that database: one row in **COCHRANE_ENTIRE_DB** for that database — i.e. for CDSR, one systematic review (one article); for CENTRAL, one trial/citation. The list of records is obtained via `IEntireDBStorage.getRecordIdsAndNames(dbName, …)` (returns recordId → name). For CDSR, version info from `IVersionManager.getVersions(recordName)` is used to add a row per version (latest + previous versions); for CENTRAL, one row per record (no version/doi).
      - **initRecordDescriptors** – for each "not yet checked" record in RECORD_4_CHECK: read WML3G/legacy source from repo, regex-extract MeSH descriptor text (CDSR: `<MeSHdescriptor>…</MeSHdescriptor>` / `<MeSHcheckWord>…</MeSHcheckWord>`; CENTRAL: `<D>…</D>` / `<MCW>…</MCW>`), normalize (replace symbols, whitespace→underscore), insert **COCHRANE_MESHTERM_RECORD_DESCRIPTORS** (record_id, descriptor text).
   5. **createUpdateProcess(dbData, user)** – find "outdated" records (records that have at least one descriptor in RECORD_DESCRIPTORS that appears in CHANGED_DESCRIPTORS); save list to file **meshterm_outdated_records**; for CDSR, if property `cms.cochrane.meshterm.record.update.ml3g_to_ml3g.conversion.enabled` is true, start **Update MeSH in WML3G** process for those record IDs.
-<img width="1968" height="2061" alt="meshterm" src="https://github.com/user-attachments/assets/4ed7776b-736b-4124-8127-4df4d1f0b867" />
 
-<a href="https://github.com/user-attachments/assets/aa081c62-8ebc-4ed7-afc7-21e4ef84b30b">
+<a href="https://github.com/user-attachments/assets/4ed7776b-736b-4124-8127-4df4d1f0b867">
   <img
     alt="mtree generation portrait"
-    src="https://github.com/user-attachments/assets/aa081c62-8ebc-4ed7-afc7-21e4ef84b30b"
+    src="https://github.com/user-attachments/assets/4ed7776b-736b-4124-8127-4df4d1f0b867"
     style="max-width:100%; height:auto;"
   />
 </a>
