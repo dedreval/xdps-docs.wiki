@@ -212,7 +212,16 @@ Summary of the **annual MeSH update** procedure: clear steps, what happens at ea
   5. **Write:** Same path as read – overwrite `<content-root>/clsysrev/entire/ml3g/<cdNumber>.xml`; also write assets path and optional CCA/ml2.1 paths; optional tmp copy.
 - **Structures:** No new DB rows; only read from MeSH tables. Local files: same WML3G XML file overwritten in place.
 
----
+<img width="1373" height="1138" alt="update mesh in wml3g" src="https://github.com/user-attachments/assets/e91240dc-787d-4dc5-88de-f7a6296c1a17" />
+
+<a href="https://github.com/user-attachments/assets/e91240dc-787d-4dc5-88de-f7a6296c1a17">
+  <img
+    alt="mtree generation portrait"
+    src="https://github.com/user-attachments/assets/e91240dc-787d-4dc5-88de-f7a6296c1a17"
+    style="max-width:100%; height:auto;"
+  />
+</a>
+
 
 ## 3. Structures involved
 
